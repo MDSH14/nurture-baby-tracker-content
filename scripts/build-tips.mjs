@@ -48,7 +48,7 @@ function parseSource(value) {
 function ageToDays(raw, isMaximum = false) {
   const value = stripMarkdown(raw).replace(/[–—]/g, "-");
   if (/الولادة|الأيام الأولى|ساعات أولى/.test(value)) return 0;
-  if (/ما بعده|أي عمر|غير محدد/.test(value)) return isMaximum ? null : 0;
+  if (/ما بعد|أي عمر|غير محدد/.test(value)) return isMaximum ? null : 0;
   const numberMatch = value.match(/(\d+(?:\.\d+)?)/);
   if (!numberMatch) return isMaximum ? null : 0;
   const number = Number(numberMatch[1]);
